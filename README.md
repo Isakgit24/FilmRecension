@@ -97,53 +97,57 @@ I have **not shared** my `.env` file or JWT secret.
 ### Step 6. Check that the server works
 
 Open postman and run one command at a time:
-Register a account:
-POST http://localhost:3000/api/auth/register
-example:
+### 1.Register a account:
+**POST** `http://localhost:3000/api/auth/register`
+
+````json
 {
   "email": "exmaple@mail.com",
   "password": "password"
 }
-log in to account:
-Post  http://localhost:3000/api/auth/login
-
+````
+### 2. Log in to account:
+**POST**  `http://localhost:3000/api/auth/login`
+````json
 {
   "email": "exmaple@mail.com",
   "password": "password"
 }
+````
+### 3. View all movies:
+**GET** `http://localhost:3000/api/movies`
 
-View all movies:
-GET http://localhost:3000/api/movies
-
-Review a movie:
-use token that you got from logging in. as a bearer token in postman to write a review.
-POST http://localhost:3000/api/reviews/movieId
-example:
+### 4. Review a movie:
+## use token that you got from logging in. as a bearer token in postman to write a review.
+**POST** `http://localhost:3000/api/reviews/movieId`
+````json
 {
   "rating": 9,
   "comment": "Good  Movie"
 }
-  Update your movie review;
-  PUT http://localhost:3000/api/reviews/update/movieId
-  example:
+````
+
+  ### 5. Update your movie review;
+  **PUT** `http://localhost:3000/api/reviews/update/movieId`
+  ````json
 {
   "rating": 2,
   "comment": "bad  Movie"
 }
-  get all reviews for one movie:
-   GET http://localhost:3000/api/reviews/movieId
+````
 
-  watchList:
-  Add a movie to your accounts watchlist
-POST   http://localhost:3000/api/watchlist/movieId
+  ### 5. Get all reviews for one movie:
+   **GET** `http://localhost:3000/api/reviews/movieId`
 
-get users watchlist:
-  GET    http://localhost:3000/api/watchlist
+ ### 6. Add a movie to your accounts watchlist
+**POST**   `http://localhost:3000/api/watchlist/movieId`
 
-remove movie from watchlist
-DELETE http://localhost:3000/api/watchlist/movieId
+### 7. Get users watchlist:
+  **GET**    `http://localhost:3000/api/watchlist`
 
-- [ ] All  requests work.
+### 8. Remove movie from watchlist
+**DELETE** `http://localhost:3000/api/watchlist/movieId`
+
 
 
 
@@ -165,7 +169,7 @@ Add routes that you built or tested yourself.
 | DELETE | `/api/watchlist/:movieId` | Remove movie from your watchlist   | [Yes] |
 | [Method] | [Your route] | [What it does] | [Yes/No] |
 
-## 6. Explain in your own words
+## Explain in your own words
 
 **What is the difference between a route and a repository?**  
 A route receives and handles HTTP requests on the server. A repository groups code for reading and writing data in the database, so database logic can be reused.
@@ -181,7 +185,7 @@ Passwords are hashed so the database does not need to store them in readable tex
 JWT_SECRET is the key that the server uses to verify and sign in tokens. its kept secret in a .env fil and not to be shared with anyone else.
 JWT token is the sting the server generates when a user log in and signed by the secret.
 
-## 7. Troubleshooting
+## Troubleshooting
 
 | Problem | What to check first |
 | --- | --- |
