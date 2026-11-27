@@ -17,12 +17,12 @@ Users can add movies to a personal watchlist to keep track of the movies they wa
 
 - Register an account and log in.
 - Protect selected API requests using JWT.
--  View and add movie
+-  View and add movies
 - Review movie, update reviews
 - view all reviews for one movie
 -add and remvove movies to a watchlist connected to users account
 
-## 2. Technologies and folders
+## Technologies and folders
 
 I use **Node.js**, **Express**, **MySQL**, and **JavaScript classes (OOP)**. Authentication uses **bcrypt** and **JWT**.
 
@@ -35,12 +35,14 @@ I use **Node.js**, **Express**, **MySQL**, and **JavaScript classes (OOP)**. Aut
 | `config/db.js` | Connects to MySQL. |
 | `database/` | Contains SQL files for creating the database and tables. |
 | `.env` | Stores local configuration and secrets. |
+| `.env.example` | show example of how to Store local configuration and secrets. |
 
-## 3. Install and run – step by step
+
+## Install and run – step by step
 
 ### Step 1. Open the correct project folder
 
--  Extract the project and open its folder in VS Code.
+- Clone the repository and open it in vs code.
 - Make sure you can see `server.js` and `package.json`.
 - Open a terminal in that folder.
 
@@ -50,7 +52,7 @@ I use **Node.js**, **Express**, **MySQL**, and **JavaScript classes (OOP)**. Aut
 npm install
 ```
 
-- [ ] Installation finished without errors.
+-  Installation finished without errors.
 
 ### Step 3. Set up the database
 
@@ -58,10 +60,8 @@ Open MySQL Workbench and run the SQL files in this order:
 
 1. `database/setup.sql` – to create the`moviehub` database and its tables.
 2. `database/create_seeds.sql` – adds example movies.
-
-
-- [ ] The `moviehub` database exists.
-- [ ] The `users`, `movies`, `reviews` and `watchlist` tables exist.
+ The `moviehub` database exists.
+The `users`, `movies`, `reviews` and `watchlist` tables exist.
 
 **Important:**  Run `setup.sql` only when setting up a new database. It adds constraints that may already exist if the script has been run before.
 
@@ -83,17 +83,16 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 
 Copy the output into `.env` as the value of `JWT_SECRET`.
 
-- [ ] My `.env` file is configured.
-- [ ] I have **not shared** my `.env` file or JWT secret.
+ My `.env` file is configured.
+I have **not shared** my `.env` file or JWT secret.
 
 ### Step 5. Start the server
 
 ```powershell
  npm run dev
 ```
-
-- [ ] The terminal shows that movieHub is running at `http://localhost:3000` (or your configured port).
-- [ ] I leave this terminal open while testing.
+ The terminal shows that movieHub is running at `http://localhost:3000` (or your configured port).
+ I leave this terminal open while testing.
 
 ### Step 6. Check that the server works
 
@@ -146,18 +145,9 @@ DELETE http://localhost:3000/api/watchlist/movieId
 
 - [ ] All  requests work.
 
-## 4. Test the new features
 
- **only a local test database**.
 
-- [ ] Register an account and log in.
-- [ ] Send the JWT using `Authorization: Bearer ...` in postman.
-- [ ] Verify that a user cannot modify someone else's data.
-- [ ] Create feedback and save courses.
-- [ ] Inspect the test data in MySQL Workbench.
-- [ ] Remove or reset temporary admin permissions after testing.
-
-## 5. My API endpoints
+## My API endpoints
 
 Add routes that you built or tested yourself.
 
@@ -207,12 +197,12 @@ JWT token is the sting the server generates when a user log in and signed by the
 
 ## 8. Final checklist
 
-- [ ] The application starts without errors.
-- [ ] The database works.
-- [ ] I have tested my API endpoints.
-- [ ] I can explain the most important parts of the code.
-- [ ] I have filled in my own answers in this README.
-- [ ] I am not submitting `.env` or `node_modules`.
+- [x ] The application starts without errors.
+- [ x] The database works.
+- [x ] I have tested my API endpoints.
+- [x ] I can explain the most important parts of the code.
+- [ x] I have filled in my own answers in this README.
+- [ x] I am not submitting `.env` or `node_modules`.
 
 
 
