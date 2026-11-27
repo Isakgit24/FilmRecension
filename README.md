@@ -20,7 +20,7 @@ Users can add movies to a personal watchlist to keep track of the movies they wa
 -  View and add movies
 - Review movie, update reviews
 - view all reviews for one movie
--add and remvove movies to a watchlist connected to users account
+- add and remvove movies to a watchlist connected to users account
 
 ## Technologies and folders
 
@@ -92,7 +92,7 @@ I have **not shared** my `.env` file or JWT secret.
  npm run dev
 ```
  The terminal shows that movieHub is running at `http://localhost:3000` (or your configured port).
- I leave this terminal open while testing.
+ leave this terminal open while using.
 
 ### Step 6. Check that the server works
 
@@ -148,9 +148,6 @@ Open postman and run one command at a time:
 ### 8. Remove movie from watchlist
 **DELETE** `http://localhost:3000/api/watchlist/movieId`
 
-
-
-
 ## My API endpoints
 
 Add routes that you built or tested yourself.
@@ -185,6 +182,9 @@ Passwords are hashed so the database does not need to store them in readable tex
 JWT_SECRET is the key that the server uses to verify and sign in tokens. its kept secret in a .env fil and not to be shared with anyone else.
 JWT token is the sting the server generates when a user log in and signed by the secret.
 
+**One issue I encountered and how I solved it:**  
+- When I posted a movie postman showed me a error but the movie was still saved in the database. It was because the INSERT query was committed immediately .The error was because the rows variable was used outside of the try block where it was declared and since their was no transaction the INSERT could not be undone. I solved it by wrapping both the INSERT and SELECT on the same transaction on a single connection from pool.getconnection(). and used the rows variable in the right block. now if it fails rollback() reverts the INSERT and commit() only runs when both queries succeed.
+
 ## Troubleshooting
 
 | Problem | What to check first |
@@ -194,19 +194,3 @@ JWT token is the sting the server generates when a user log in and signed by the
 | MySQL connection fails | Check that MySQL is running and that `.env` and the database name are correct. |
 | `401 Unauthorized` | Check that you logged in and sent the correct Bearer token. |
 | `403 Forbidden` | Check that your account has the required permissions. |
-
-**One issue I encountered and how I solved it:**  
-- When I posted a movie postman showed me a error but the movie was still saved in the database. It was because the INSERT query was committed immediately .The error was because the rows variable was used outside of the try block where it was declared and since their was no transaction the INSERT could not be undone. I solved it by wrapping both the INSERT and SELECT on the same transaction on a single connection from pool.getconnection(). and used the rows variable in the right block. now if it fails rollback() reverts the INSERT and commit() only runs when both queries succeed.
-
-
-## 8. Final checklist
-
-- [x ] The application starts without errors.
-- [ x] The database works.
-- [x ] I have tested my API endpoints.
-- [x ] I can explain the most important parts of the code.
-- [ x] I have filled in my own answers in this README.
-- [ x] I am not submitting `.env` or `node_modules`.
-
-
-
