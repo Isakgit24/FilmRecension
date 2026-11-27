@@ -7,32 +7,9 @@ const { PoolConnection } = require('mysql2');
 
 const router = express.Router();
 
+const { asyncHandler, positiveId} = require('../utils/http');
 
-function asyncHandler(handler) {
-    return (req, res, next) => 
-        Promise.resolve(handler(req, res, next)).catch(next);
-};
-
-function positiveId(rawId) {
-    if (typeof rawId !== 'string' || !/^[1-9]\d*$/.test(rawId)) return null;
-    const id = Number(rawId);
-    return Number.isSafeInteger(id) ? id : null;
-};
-
-router.get('/',requireAuth,asyncHandler(async(req,res)=>{
-    const [rows] = await pool.execute(
-        `SELECT m.id, m.title, m.genre, m.release_year
-        FROM watchlist w
-        JOIN movies m ON m.id = w.movie_id
-        WHERE w.user_id = ?
-        ORDER BY m.title
-        `,
-        [req.user.id]
-
-    );
-    return res.json({Watch_list:rows});
-}))
-
+// Add movie to watchlist with movie id
 router.post('/:movieId',requireAuth,asyncHandler(async(req,res)=>{
   const movieId = positiveId(req.params.movieId);
 
@@ -70,7 +47,7 @@ if (movies.length === 0) {
         throw error;
     }
 }));
-
+// Delete movie from watchlist by  movie id
 router.delete('/:movieId', requireAuth, asyncHandler(async (req, res) => {
     const movieId = positiveId(req.params.movieId);
 const [movie] = await pool.execute(

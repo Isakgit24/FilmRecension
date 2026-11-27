@@ -5,31 +5,9 @@ const pool = require('../config/db');
 const router = express.Router();
 const Movie = require('../models/movie');
 const requireAuth = require('../middleware/auth');
+const { asyncHandler, positiveId, requiredText} = require('../utils/http')
 
-function asyncHandler(handler) {
-    return (req, res, next) =>
-        Promise.resolve(handler(req, res, next)).catch(next);
-};
-function positiveId(rawId) {
-    if (typeof rawId !== 'string' || !/^[1-9]\d*$/.test(rawId)) return null;
-    const id = Number(rawId);
-    return Number.isSafeInteger(id) ? id : null;
-};
-function requiredText(body, fields) {
-    if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
-
-    const clean = {};
-    for (const field of fields) {
-        if (typeof body[field] !== 'string') return null;
-        const value = body[field].trim();
-        if (!value || value.length > 120) return null;
-        clean[field] = value;
-    }
-    return clean;
-}
-
-
-//get all movies
+// GET all movies
 router.get('/', asyncHandler(async (req, res) => {
     const [rows] = await pool.execute(
         'SELECT * FROM movies ORDER BY id',
@@ -40,7 +18,7 @@ router.get('/', asyncHandler(async (req, res) => {
     return res.json({ movies: movies });
 }));
 
-//get movie by id
+//Get movie by its id
 router.get('/:id', asyncHandler(async (req, res) => {
     const id = positiveId(req.params.id);
     if (!id) return res.status(400).json({ error: 'Invalid movie id' });
@@ -50,7 +28,8 @@ router.get('/:id', asyncHandler(async (req, res) => {
         ? res.json(new Movie(rows[0]).toJSON())
         : res.status(404).json({ error: 'movie not found' });
 }))
-//post movie
+
+//Post movie
 router.post('/', asyncHandler(async (req, res) => {
     const value = requiredText(req.body, ['title', 'genre','release_year']);
     const releaseYear = Number(req.body?.release_year);

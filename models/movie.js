@@ -1,5 +1,5 @@
 'use strict';
-
+//Represent a Movie and define its JSON response format.
 class Movie {
     constructor(row){
         this.id = row.id;

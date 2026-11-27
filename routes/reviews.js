@@ -6,17 +6,10 @@ const requireAuth = require('../middleware/auth');
 
 const router = express.Router();
 const Review = require('../models/review');
-function asyncHandler(handler) {
-    return (req, res, next) => 
-        Promise.resolve(handler(req, res, next)).catch(next);
-};
 
-function positiveId(rawId) {
-    if (typeof rawId !== 'string' || !/^[1-9]\d*$/.test(rawId)) return null;
-    const id = Number(rawId);
-    return Number.isSafeInteger(id) ? id : null;
-};
-//add review
+const { asyncHandler, positiveId, requiredText} = require('../utils/http');
+
+//Add review with movie id
 router.post('/reviews/:movieId', requireAuth, asyncHandler(async(req, res) => {
     const movieId = positiveId(req.params.movieId);
     const rating = req.body?.rating;
@@ -67,7 +60,7 @@ router.post('/reviews/:movieId', requireAuth, asyncHandler(async(req, res) => {
         throw error;
     }
 }))
-//update review
+//update review with movie id
 router.put('/reviews/update/:movieId', requireAuth,asyncHandler(async(req,res) =>{
     const movieId = positiveId(req.params.movieId);
     const rating = req.body?.rating;
@@ -117,7 +110,7 @@ return res.json({
 
 }));
 
-// get all reviews for a movie
+// get all reviews for a movie with its id
 router.get('/reviews/:movieId',asyncHandler(async(req,res)=>{
 
 const movieId = positiveId(req.params.movieId);

@@ -7,10 +7,7 @@ const pool = require('../config/db');
 
 const router = express.Router();
 
-function asyncHandler(handler) {
-    return (req, res, next) => 
-        Promise.resolve(handler(req, res, next)).catch(next);
-};
+const { asyncHandler} = require('../utils/http');
 
 const isEmailValid = (email) =>
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

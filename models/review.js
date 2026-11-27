@@ -1,5 +1,5 @@
 'use strict';
-
+//Represent a review and define its JSON response format.
 class Review {
     constructor({id,user_id,movie_id,rating,comment}){
         this.id = id;
